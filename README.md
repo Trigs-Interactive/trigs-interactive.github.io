@@ -1,2 +1,2 @@
 # trigs-interactive.github.io
-Official website &amp; studio hub for Trigs Interactive — home of Seven Nights and custom C++20 / Rust / Vulkan engine engineering.
+Trigs Interactive official web hub — indie survival game development and custom C++20 / Rust / Vulkan engine work for Seven Nights.
