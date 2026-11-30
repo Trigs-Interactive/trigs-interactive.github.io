@@ -67,7 +67,6 @@
 
     header {
       border-bottom: 1px solid var(--border);
-      padding-bottom: 2rem;
       margin-bottom: 2.25rem;
       background: rgba(13, 15, 18, 0.55);
       backdrop-filter: blur(4px);
@@ -104,7 +103,6 @@
       max-width: 660px;
     }
 
-    /* Split showcase: stanga info Seven Nights, dreapta preview split picture 1 / 2 / 3 */
     .split-showcase {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
@@ -258,6 +256,90 @@
       font-size: 0.95rem;
     }
 
+    /* Devlog & Alpha Updates */
+    .devlog-box {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .devlog-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .devlog-header h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .devlog-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .log-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .log-item {
+      border-left: 2px solid var(--border);
+      padding-left: 1rem;
+    }
+
+    .log-item.latest {
+      border-left-color: var(--accent);
+    }
+
+    .log-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .log-build {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .log-date {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .log-badge {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(217, 119, 36, 0.35);
+      padding: 0.1rem 0.45rem;
+      border-radius: 3px;
+    }
+
+    .log-item p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
     .channels-box {
       background: var(--panel);
       backdrop-filter: blur(6px);
@@ -362,6 +444,43 @@
           Reactive water, foliage, structures, and survival mechanics engineered incrementally without sacrificing performance.
         </p>
       </div>
+    </section>
+
+    <section class="devlog-box" aria-label="Devlog and Alpha Updates">
+      <div class="devlog-header">
+        <h2>Devlog &amp; Alpha Updates</h2>
+        <span class="devlog-note">Seven Nights · Build Log</span>
+      </div>
+      <ul class="log-list">
+        <li class="log-item latest">
+          <div class="log-meta">
+            <span class="log-build">Alpha 0.1.4</span>
+            <span class="log-date">Nov 2026</span>
+            <span class="log-badge">Latest</span>
+          </div>
+          <p>
+            Refined cross-hatch shading, HUD/minimap readability, and flood/water traversal visuals alongside frame-time profiling (~13.7 ms target baseline).
+          </p>
+        </li>
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-build">Alpha 0.1.2</span>
+            <span class="log-date">Nov 2026</span>
+          </div>
+          <p>
+            Added tactical survival gear, improvised melee/tool loadout slots, and early structural block collapse checks in the voxel sandbox.
+          </p>
+        </li>
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-build">Alpha 0.1.0</span>
+            <span class="log-date">Nov 2026</span>
+          </div>
+          <p>
+            Stood up the C++20 / Rust / Vulkan / Godot 4 GDExtension core loop and launched the Trigs Interactive web hub.
+          </p>
+        </li>
+      </ul>
     </section>
 
     <section class="channels-box">
