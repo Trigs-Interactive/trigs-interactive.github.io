@@ -14,6 +14,9 @@
       --muted: #b4becb;
       --accent: #d97724;
       --accent-dim: rgba(217, 119, 36, 0.16);
+      --done: #6ee7b7;
+      --done-bg: rgba(16, 185, 129, 0.14);
+      --done-border: rgba(16, 185, 129, 0.35);
     }
 
     * {
@@ -59,7 +62,7 @@
 
     .container {
       width: 100%;
-      max-width: 960px;
+      max-width: 1020px;
       margin: 0 auto;
       padding: 3.25rem 1.5rem;
       flex: 1;
@@ -100,7 +103,7 @@
       color: var(--muted);
       font-size: 1.08rem;
       margin-top: 0.7rem;
-      max-width: 660px;
+      max-width: 680px;
     }
 
     .split-showcase {
@@ -148,9 +151,9 @@
       font-size: 0.75rem;
       text-transform: uppercase;
       letter-spacing: 0.1em;
-      color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.14);
-      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: var(--done);
+      background: var(--done-bg);
+      border: 1px solid var(--done-border);
       padding: 0.25rem 0.6rem;
       border-radius: 3px;
     }
@@ -256,13 +259,13 @@
       font-size: 0.95rem;
     }
 
-    /* Devlog & Alpha Updates */
+    /* Devlog & Architecture Roadmap */
     .devlog-box {
       background: var(--panel);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 1.5rem;
+      padding: 1.65rem;
       margin-bottom: 2.25rem;
     }
 
@@ -272,11 +275,13 @@
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1.15rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
     }
 
     .devlog-header h2 {
-      font-size: 0.85rem;
+      font-size: 0.9rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent);
@@ -288,11 +293,56 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    .subsystems-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .sub-card {
+      background: rgba(13, 15, 18, 0.62);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1rem 1.1rem;
+    }
+
+    .sub-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .sub-card h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .rate-pill {
+      font-size: 0.7rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(217, 119, 36, 0.3);
+      padding: 0.12rem 0.45rem;
+      border-radius: 3px;
+    }
+
+    .sub-card p {
+      font-size: 0.87rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
     .log-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.15rem;
     }
 
     .log-item {
@@ -309,11 +359,11 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 0.6rem;
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.35rem;
     }
 
     .log-build {
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       color: var(--text);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
@@ -335,9 +385,56 @@
       border-radius: 3px;
     }
 
-    .log-item p {
+    .milestone-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+    }
+
+    .milestone-list li {
+      font-size: 0.9rem;
       color: var(--muted);
-      font-size: 0.92rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+    }
+
+    .check-done {
+      color: var(--done);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .check-next {
+      color: var(--accent);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .roadmap-bar {
+      margin-top: 1.4rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .roadmap-step {
+      background: #1a2029;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.25rem 0.6rem;
+      border-radius: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.78rem;
     }
 
     .channels-box {
@@ -389,7 +486,7 @@
       <div class="badge">Independent Game Studio</div>
       <h1>Trigs Interactive</h1>
       <p class="subtitle">
-        Systemic survival worlds, stylized rendering pipelines, and native C++20 / Rust engine engineering.
+        Systemic survival worlds, stylized ink &amp; cross-hatch rendering pipelines, and deterministic native C++20 / Rust engine engineering.
       </p>
     </header>
 
@@ -401,14 +498,14 @@
             <span class="status">In Development · Alpha</span>
           </div>
           <p style="color: var(--muted);">
-            A dark survival sandbox built around a custom toon &amp; cross-hatch shader pipeline, reactive environments, and low-overhead voxel architecture engineered for smooth frame pacing across a wide hardware range.
+            A dark survival sandbox powered by a custom C++20 &amp; Rust C-ABI bridge into Godot 4, backed exclusively by multi-threaded Box3D physics and a zero-raytracing stylized shader pipeline targeting 240+ FPS on modern desktop hardware.
           </p>
         </div>
         <div class="tags">
           <span class="tag">C++20</span>
           <span class="tag">Rust</span>
-          <span class="tag">Vulkan</span>
-          <span class="tag">Godot 4 GDExtension</span>
+          <span class="tag">Box3D (8-Thread)</span>
+          <span class="tag">Vulkan / Godot 4</span>
           <span class="tag">Custom Shaders</span>
         </div>
       </div>
@@ -429,58 +526,118 @@
       <div class="card">
         <h2>Engine Architecture</h2>
         <p>
-          Delta-driven GPU updates, zero-stutter asset hot-reloading, and native Rust/C++20 bridges built for predictable frame times.
+          Deterministic multi-threaded Rust subsystems linked over <code>WorldEnvBus</code>, unified Box3D rigid-body physics, and low-overhead voxel terrain meshes.
         </p>
       </div>
       <div class="card">
         <h2>Stylized Visuals</h2>
         <p>
-          Distinctive ink outlines, cross-hatched shading, and dynamic lighting designed to preserve clarity and atmosphere day and night.
+          Ink outlines (<code>comic_post</code>), zone-driven shader modulation, 3D radiance grids, and directional window light shafts without costly screen-space raytracing.
         </p>
       </div>
       <div class="card">
         <h2>Interactive Worlds</h2>
         <p>
-          Reactive water, foliage, structures, and survival mechanics engineered incrementally without sacrificing performance.
+          Flowing rivers and lakes, wind-reactive flora, structural load collapse, material ballistics, and voxel-occluded acoustics.
         </p>
       </div>
     </section>
 
     <section class="devlog-box" aria-label="Devlog and Alpha Updates">
       <div class="devlog-header">
-        <h2>Devlog &amp; Alpha Updates</h2>
-        <span class="devlog-note">Seven Nights · Build Log</span>
+        <h2>Devlog &amp; Alpha Updates — Engine Subsystems</h2>
+        <span class="devlog-note">Updated Nov 30, 2026 · Target 240+ FPS</span>
       </div>
+
+      <div class="subsystems-grid">
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>HydroEngine</h3>
+            <span class="rate-pill">60 Hz</span>
+          </div>
+          <p>
+            Lakes &amp; seeded riverbeds, surface flow advection, material buoyancy/drag for Box3D bodies, and voxel roof-occlusion rain &amp; wetness maps.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>Aero &amp; ThermoEngine</h3>
+            <span class="rate-pill">30 Hz / 10 Hz</span>
+          </div>
+          <p>
+            Wind gusts driving slanted rain, swaying trees, grass bending, and bullet drift, paired with voxel fire propagation and player thermal exposure.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>StructuralEngine</h3>
+            <span class="rate-pill">Event-Driven</span>
+          </div>
+          <p>
+            Load &amp; lateral overhang solver with 3-second fracture warnings, chain collapses, and detachable wall chunks (up to 24 blocks) simulated as Box3D bodies.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>RadianceLightEngine</h3>
+            <span class="rate-pill">3D DDA</span>
+          </div>
+          <p>
+            Darkened interior roofs, breach light shafts, flashlight &amp; lamp visibility queries for zombie sightlines, plus runtime RGB/contrast calibration.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>AcousticSoundEngine</h3>
+            <span class="rate-pill">3D DDA</span>
+          </div>
+          <p>
+            Voxel wall attenuation and low-pass muffling, doorway/window diffraction routing, zombie footstep impulses, and velocity-scaled collision impacts.
+          </p>
+        </div>
+
+        <div class="sub-card">
+          <div class="sub-card-head">
+            <h3>Combat &amp; NetCore</h3>
+            <span class="rate-pill">240 Hz Rig</span>
+          </div>
+          <p>
+            6-DOF spring weapon rig with melee hitstop, material penetration &amp; ricochet ballistics, and consolidated encrypted delta networking.
+          </p>
+        </div>
+      </div>
+
       <ul class="log-list">
         <li class="log-item latest">
           <div class="log-meta">
-            <span class="log-build">Alpha 0.1.4</span>
-            <span class="log-date">Nov 2026</span>
+            <span class="log-build">Alpha Build · Environment, Physics &amp; Combat Pass</span>
+            <span class="log-date">Nov 30, 2026</span>
             <span class="log-badge">Latest</span>
           </div>
-          <p>
-            Refined cross-hatch shading, HUD/minimap readability, and flood/water traversal visuals alongside frame-time profiling (~13.7 ms target baseline).
-          </p>
-        </li>
-        <li class="log-item">
-          <div class="log-meta">
-            <span class="log-build">Alpha 0.1.2</span>
-            <span class="log-date">Nov 2026</span>
-          </div>
-          <p>
-            Added tactical survival gear, improvised melee/tool loadout slots, and early structural block collapse checks in the voxel sandbox.
-          </p>
-        </li>
-        <li class="log-item">
-          <div class="log-meta">
-            <span class="log-build">Alpha 0.1.0</span>
-            <span class="log-date">Nov 2026</span>
-          </div>
-          <p>
-            Stood up the C++20 / Rust / Vulkan / Godot 4 GDExtension core loop and launched the Trigs Interactive web hub.
-          </p>
+          <ul class="milestone-list">
+            <li><span class="check-done">[✓]</span><span><strong>Unified Box3D Physics:</strong> Removed legacy Jolt dependency; scaled Box3D solver up to 8 worker threads with continuous collision (<code>isBullet</code>), <code>b3World_Explode</code> grenade blasts, and 4³ triangle terrain meshes (cutting max slide jitter from 5.2 m/s to 0.012 m/s).</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Water &amp; Flora Layers:</strong> Shipped lake buoyancy/swimming, seeded river flow currents, and wind/footstep-reactive grass &amp; bush instancing (+0.11 ms/frame at 720p on RX 9070 XT).</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Structural Collapse &amp; Parametric Blocks:</strong> Added wood/stone half-slabs and 4-way ramps, real-time F3 load overlays, and multi-block Box3D wall collapse chunks.</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Ballistics &amp; 240 Hz Weapon Rig:</strong> Implemented muzzle velocity, drag, material penetration/ricochet, 6-axis spring inertia, wall-pullback, and mass-scaled melee hitstop (28–90 ms).</span></li>
+            <li><span class="check-next">[→]</span><span><strong>In Progress:</strong> 2.5D shallow-water ripples &amp; underwater fog/drowning, storm events, single-bounce 3D radiance texture, HRTF vertical audio cues, and dedicated UDP server loop.</span></li>
+          </ul>
         </li>
       </ul>
+
+      <div class="roadmap-bar">
+        <span>Active Roadmap Sequence:</span>
+        <span class="roadmap-step">1. Rivers &amp; Flow</span>
+        <span>→</span>
+        <span class="roadmap-step">2. Wind &amp; Interactive Flora</span>
+        <span>→</span>
+        <span class="roadmap-step">3. Structural Load &amp; Collapse</span>
+        <span>→</span>
+        <span class="roadmap-step">4. Dynamic Storm Events</span>
+      </div>
     </section>
 
     <section class="channels-box">
