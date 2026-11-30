@@ -7,12 +7,13 @@
   <style>
     :root {
       --bg: #0d0f12;
-      --panel: #151920;
+      --panel: rgba(21, 25, 32, 0.88);
+      --panel-solid: #151920;
       --border: #2a313d;
       --text: #e6e9ef;
-      --muted: #9aa4b2;
+      --muted: #b4becb;
       --accent: #d97724;
-      --accent-dim: rgba(217, 119, 36, 0.14);
+      --accent-dim: rgba(217, 119, 36, 0.16);
     }
 
     * {
@@ -24,28 +25,54 @@
     body {
       background-color: var(--bg);
       background-image:
-        radial-gradient(circle at 20% 0%, rgba(217, 119, 36, 0.08), transparent 45%),
-        linear-gradient(to bottom, #0d0f12, #090b0d);
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.72), rgba(9, 11, 13, 0.88)),
+        url("./picture2.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       line-height: 1.6;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      transition: background-image 0.25s ease;
+    }
+
+    body.bg-pic1 {
+      background-image:
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.74), rgba(9, 11, 13, 0.90)),
+        url("./picture1.jpg");
+    }
+
+    body.bg-pic2 {
+      background-image:
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.72), rgba(9, 11, 13, 0.88)),
+        url("./picture2.jpg");
+    }
+
+    body.bg-pic3 {
+      background-image:
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.74), rgba(9, 11, 13, 0.90)),
+        url("./picture3.jpg");
     }
 
     .container {
       width: 100%;
-      max-width: 920px;
+      max-width: 960px;
       margin: 0 auto;
-      padding: 3.5rem 1.5rem;
+      padding: 3.25rem 1.5rem;
       flex: 1;
     }
 
     header {
       border-bottom: 1px solid var(--border);
       padding-bottom: 2rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
+      background: rgba(13, 15, 18, 0.55);
+      backdrop-filter: blur(4px);
+      padding: 1.5rem;
+      border-radius: 6px;
     }
 
     .badge {
@@ -59,7 +86,7 @@
       border: 1px solid rgba(217, 119, 36, 0.35);
       padding: 0.3rem 0.7rem;
       border-radius: 3px;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     h1 {
@@ -72,45 +99,36 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 1.1rem;
-      margin-top: 0.75rem;
-      max-width: 640px;
+      font-size: 1.08rem;
+      margin-top: 0.7rem;
+      max-width: 660px;
     }
 
-    .grid {
+    /* Split showcase: stanga info Seven Nights, dreapta preview split picture 1 / 2 / 3 */
+    .split-showcase {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      grid-template-columns: 1.15fr 1fr;
       gap: 1.25rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2.25rem;
+      align-items: stretch;
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 1.5rem;
-    }
-
-    .card h2 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--accent);
-      margin-bottom: 0.65rem;
-    }
-
-    .card p {
-      color: var(--muted);
-      font-size: 0.95rem;
+    @media (max-width: 780px) {
+      .split-showcase {
+        grid-template-columns: 1fr;
+      }
     }
 
     .project-box {
       background: var(--panel);
+      backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
       border-radius: 6px;
-      padding: 1.75rem;
-      margin-bottom: 2.5rem;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
     }
 
     .project-header {
@@ -133,8 +151,8 @@
       text-transform: uppercase;
       letter-spacing: 0.1em;
       color: #6ee7b7;
-      background: rgba(16, 185, 129, 0.12);
-      border: 1px solid rgba(16, 185, 129, 0.3);
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.35);
       padding: 0.25rem 0.6rem;
       border-radius: 3px;
     }
@@ -156,11 +174,103 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
+    .split-media {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .split-frame {
+      position: relative;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 16 / 9;
+      background: #0b0d10;
+    }
+
+    .split-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .bg-switcher {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+    }
+
+    .bg-btn {
+      background: #1a2029;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.45rem 0.5rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .bg-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .bg-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+    }
+
+    .card h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.65rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .channels-box {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.35rem 1.5rem;
+    }
+
     .links {
       display: flex;
       flex-wrap: wrap;
       gap: 1rem;
-      margin-top: 1rem;
+      margin-top: 0.85rem;
     }
 
     a.btn {
@@ -172,7 +282,7 @@
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--text);
-      background: var(--panel);
+      background: var(--panel-solid);
       transition: border-color 0.15s ease, background 0.15s ease;
     }
 
@@ -183,14 +293,15 @@
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 1.5rem;
+      background: rgba(13, 15, 18, 0.88);
+      padding: 1.35rem;
       text-align: center;
       font-size: 0.85rem;
       color: var(--muted);
     }
   </style>
 </head>
-<body>
+<body class="bg-pic2">
   <main class="container">
     <header>
       <div class="badge">Independent Game Studio</div>
@@ -200,20 +311,35 @@
       </p>
     </header>
 
-    <section class="project-box">
-      <div class="project-header">
-        <div class="project-title">Seven Nights</div>
-        <span class="status">In Development · Alpha</span>
+    <section class="split-showcase">
+      <div class="project-box">
+        <div>
+          <div class="project-header">
+            <div class="project-title">Seven Nights</div>
+            <span class="status">In Development · Alpha</span>
+          </div>
+          <p style="color: var(--muted);">
+            A dark survival sandbox built around a custom toon &amp; cross-hatch shader pipeline, reactive environments, and low-overhead voxel architecture engineered for smooth frame pacing across a wide hardware range.
+          </p>
+        </div>
+        <div class="tags">
+          <span class="tag">C++20</span>
+          <span class="tag">Rust</span>
+          <span class="tag">Vulkan</span>
+          <span class="tag">Godot 4 GDExtension</span>
+          <span class="tag">Custom Shaders</span>
+        </div>
       </div>
-      <p style="color: var(--muted);">
-        A dark survival sandbox built around a custom toon &amp; cross-hatch shader pipeline, reactive environments, and low-overhead voxel architecture engineered for smooth frame pacing across a wide hardware range.
-      </p>
-      <div class="tags">
-        <span class="tag">C++20</span>
-        <span class="tag">Rust</span>
-        <span class="tag">Vulkan</span>
-        <span class="tag">Godot 4 GDExtension</span>
-        <span class="tag">Custom Shaders</span>
+
+      <div class="split-media">
+        <div class="split-frame">
+          <img id="splitPreview" src="./picture2.jpg" alt="Seven Nights scene preview" />
+        </div>
+        <div class="bg-switcher" role="group" aria-label="Switch background image">
+          <button type="button" class="bg-btn" data-bg="bg-pic1" data-src="./picture1.jpg">Picture 1</button>
+          <button type="button" class="bg-btn active" data-bg="bg-pic2" data-src="./picture2.jpg">Picture 2 (Default)</button>
+          <button type="button" class="bg-btn" data-bg="bg-pic3" data-src="./picture3.jpg">Picture 3</button>
+        </div>
       </div>
     </section>
 
@@ -238,7 +364,7 @@
       </div>
     </section>
 
-    <section>
+    <section class="channels-box">
       <h2 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
         Studio Channels
       </h2>
@@ -252,5 +378,24 @@
   <footer>
     &copy; 2026 Trigs Interactive. All rights reserved.
   </footer>
+
+  <script>
+    const buttons = document.querySelectorAll(".bg-btn");
+    const preview = document.getElementById("splitPreview");
+
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const bgClass = btn.getAttribute("data-bg");
+        const src = btn.getAttribute("data-src");
+
+        document.body.classList.remove("bg-pic1", "bg-pic2", "bg-pic3");
+        document.body.classList.add(bgClass);
+        preview.src = src;
+
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+      });
+    });
+  </script>
 </body>
 </html>
