@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seven Nights — Engineering Roadmap &amp; Benchmarks | Trigs Interactive</title>
+  <style>
+    :root {
+      --bg: #0d0f12;
+      --panel: rgba(21, 25, 32, 0.90);
+      --panel-solid: #151920;
+      --border: #2a313d;
+      --text: #e6e9ef;
+      --muted: #b4becb;
+      --accent: #d97724;
+      --accent-dim: rgba(217, 119, 36, 0.16);
+      --done: #6ee7b7;
+      --done-bg: rgba(16, 185, 129, 0.14);
+      --done-border: rgba(16, 185, 129, 0.35);
+      --plan: #93c5fd;
+      --plan-bg: rgba(59, 130, 246, 0.14);
+      --plan-border: rgba(59, 130, 246, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(to bottom, rgba(13, 15, 18, 0.80), rgba(9, 11, 13, 0.93)),
+        url("./picture2.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 3.5rem;
+      flex: 1;
+    }
+
+    header {
+      border: 1px solid var(--border);
+      margin-bottom: 1.5rem;
+      background: rgba(13, 15, 18, 0.66);
+      backdrop-filter: blur(6px);
+      padding: 1.5rem;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .header-main {
+      flex: 1 1 520px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(217, 119, 36, 0.35);
+      padding: 0.28rem 0.68rem;
+      border-radius: 3px;
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(1.65rem, 4vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.18;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-top: 0.55rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #1a2029;
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      background: var(--accent-dim);
+      border-color: var(--accent);
+    }
+
+    /* Filter bar */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .filter-btn {
+      background: #1a2029;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      padding: 0.38rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+
+    .panel-box {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding-bottom: 0.75rem;
+      margin-bottom: 1.15rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .panel-head h2 {
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+    }
+
+    .panel-note {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* Benchmark Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      background: rgba(13, 15, 18, 0.55);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    td {
+      color: var(--muted);
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--text);
+    }
+
+    /* Roadmap Tracks Grid */
+    .tracks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .tracks-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .track-card {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 1.35rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .track-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .track-top h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .track-doc {
+      font-size: 0.72rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      background: #1a2029;
+      border: 1px solid var(--border);
+      padding: 0.15rem 0.48rem;
+      border-radius: 3px;
+    }
+
+    .progress-row {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.76rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+
+    .progress-bar {
+      flex: 1;
+      height: 6px;
+      background: #1a2029;
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--done));
+    }
+
+    .item-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .road-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.1rem 0.4rem;
+      border-radius: 3px;
+      flex-shrink: 0;
+      margin-top: 0.12rem;
+    }
+
+    .pill.done {
+      color: var(--done);
+      background: var(--done-bg);
+      border: 1px solid var(--done-border);
+    }
+
+    .pill.wip {
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(217, 119, 36, 0.35);
+    }
+
+    .pill.plan {
+      color: var(--plan);
+      background: var(--plan-bg);
+      border: 1px solid var(--plan-border);
+    }
+
+    /* Git Commit Timeline */
+    .git-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .git-row {
+      display: grid;
+      grid-template-columns: 96px 76px 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+      font-size: 0.86rem;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(42, 49, 61, 0.55);
+    }
+
+    @media (max-width: 640px) {
+      .git-row {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+      }
+    }
+
+    .git-date {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .git-hash {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid rgba(217, 119, 36, 0.3);
+      padding: 0.08rem 0.4rem;
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    .git-msg {
+      color: var(--muted);
+    }
+
+    .git-msg strong {
+      color: var(--text);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    code {
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84em;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      background: rgba(13, 15, 18, 0.88);
+      padding: 1.35rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <div class="header-main">
+        <div class="badge">Engineering Roadmap &amp; Benchmarks</div>
+        <h1>Seven Nights — Technical Progress</h1>
+        <p class="subtitle">
+          Updated Dec 7, 2026 &middot; Branch bevy-core &middot; 252 commits &middot; 214/217 Rust tests green
+        </p>
+      </div>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a class="nav-link" href="./index.html">&larr; Overview</a>
+        <a class="nav-link active" href="./roadmap.html">Roadmap &amp; Benchmarks</a>
+        <a class="nav-link" href="https://github.com/Trigs-Interactive" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <div class="filter-bar">
+      <div class="filter-group" role="group" aria-label="Filter roadmap items">
+        <button type="button" class="filter-btn active" data-filter="all">All Tracks</button>
+        <button type="button" class="filter-btn" data-filter="done">Completed [✓]</button>
+        <button type="button" class="filter-btn" data-filter="wip">In Progress [&rarr;]</button>
+        <button type="button" class="filter-btn" data-filter="plan">Planned</button>
+        <button type="button" class="filter-btn" data-filter="bench">Benchmarks &amp; R&amp;D</button>
+      </div>
+      <div class="legend">
+        <span><span class="pill done">[✓]</span> Shipped &amp; Tested</span>
+        <span><span class="pill wip">[&rarr;]</span> Active</span>
+        <span><span class="pill plan">[&bull;]</span> Planned</span>
+      </div>
+    </div>
+
+    <!-- Measured Performance Section -->
+    <section class="panel-box filter-section" data-section="bench" aria-label="Measured Performance">
+      <div class="panel-head">
+        <h2>Measured Performance &amp; Stress Telemetry</h2>
+        <span class="panel-note">Hardware: RX 9070 XT &middot; Godot 4.7.2 Forward+ Vulkan (vsync off, 1600&times;900)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Workload / Test Case</th>
+              <th>FPS / Throughput</th>
+              <th>Frame / CPU Tick</th>
+              <th>Details &amp; Verification Source</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Full Runtime (High / Med / Low)</strong></td>
+              <td class="mono">507 / 545 / 629 FPS</td>
+              <td class="mono">2.00 / 1.87 / 1.63 ms</td>
+              <td>GPU 1.30 / 1.09 / 0.82 ms; A/B costs: HVIC GI ~0.13 ms, MSAA ~0.18 ms, Lights ~0.07 ms (<code>TESTING.md §3.5</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>CPU Tick &amp; Threading Audit</strong></td>
+              <td class="mono">0.53 ms flying / 0.31 ms idle</td>
+              <td class="mono">demolare 10: 24 &rarr; 4.8 ms</td>
+              <td>Off-thread <code>sn-water</code> removed 12.6 ms main-thread water stalls; camera interpolation gives 0/850 zero-step frames.</td>
+            </tr>
+            <tr>
+              <td><strong>GPU Compute Debris (<code>SnDebris</code>)</strong></td>
+              <td class="mono">131K / 262K / 524K slots</td>
+              <td class="mono">0.022 / 0.045 / 0.127 ms GPU</td>
+              <td>Frame stays 1.81–2.18 ms; 96&times;96 relief map + 128 Box3D damage sentinels (<code>TESTING.md §Q</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Dedicated Server &amp; Real LAN UDP</strong></td>
+              <td class="mono">8 bots @ 60 Hz</td>
+              <td class="mono">0.322 ms/tick (0.633 p99)</td>
+              <td>5.4 KB/s per client (3.0 KB/s, 0.266 ms/tick, 0.000 m correction across LAN <code>192.168.1.65 &harr; Windows</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Anti-Cheat PVS &amp; Flood Guard</strong></td>
+              <td class="mono">200 hidden entities</td>
+              <td class="mono">0.156 ms/pass &middot; 40.8K pkt flood</td>
+              <td>RTT shoulder peek-lead cuts corner delay from 66 steps to 0 at 100 ms ping; 40,800 random UDP packets dropped safely.</td>
+            </tr>
+            <tr>
+              <td><strong>Mod Pack Security Fuzz Test</strong></td>
+              <td class="mono">20,000 corrupt files</td>
+              <td class="mono">0 panics &middot; &le; 0.1 ms/tick</td>
+              <td>Strict header, CRC32, 1 MiB cap, and range checks reject malformed <code>.snmod</code> packs intact (<code>MODS-TEST.md §6.6</code>).</td>
+            </tr>
+            <tr>
+              <td><strong>Isolated <code>Test-Containers</code></strong></td>
+              <td class="mono">2M GPU / 30K Props @ 300 FPS</td>
+              <td class="mono">HVIC+DGS wgpu: 5.90 us</td>
+              <td>Godot-free <code>wgpu</code> compute + 3-mode swept collision solver (<code>sn_collision</code> @ 1482–1987 FPS, 0.9–4.0 us/tick).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Six Engineering Roadmap Tracks -->
+    <section class="tracks-grid" aria-label="Engineering Tracks">
+
+      <!-- Track 1 -->
+      <article class="track-card" data-track="core">
+        <div class="track-top">
+          <h3>1. Rust Core, Box3D &amp; GDExtension</h3>
+          <span class="track-doc">ENGINE_PLAN &middot; issues</span>
+        </div>
+        <div class="progress-row">
+          <span>Core Migration</span>
+          <div class="progress-bar"><div class="progress-fill" style="width: 82%;"></div></div>
+          <span>~82%</span>
+        </div>
+        <ul class="item-list">
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong><code>sn_box3d</code> &amp; F0–F5 Physics Parity:</strong> 57 hand-verified FFI bindings, fixed 60 Hz &times; 4 substeps, 0/180 CCD tunneling at 50–300 m/s, terrain mesh parity (&le;1 mm), and active ragdoll fall/stand.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Pure Rust Godot 4.7.2 Bridge (<code>sn_gd</code>):</strong> MultiMesh world props/foliage/doors, camera physics interpolation, MSVC DLL hot-reload (5.5 s), quality profiles (<code>F6</code>), and live <code>F7</code> profiler + <code>perf.log</code>.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Smooth Terrain &amp; Seed+Delta POIs:</strong> Surface-nets blending (<code>T1–T5</code>, <code>G1–G5</code>), deterministic <code>gas_station_small</code> reconstruction, and worker-threaded water/chunk remeshing.</span></li>
+          <li class="road-item" data-status="wip"><span class="pill wip">[&rarr;]</span><span><strong>Startup Spike &amp; Collapse Peak Polish (Issues 002, 003, 011):</strong> Slice first-frame object spawning (currently 130–150 ms in first 0.5 s) and budget large 4,623-block collapses under 4 ms (peak 9.15 ms).</span></li>
+          <li class="road-item" data-status="plan"><span class="pill plan">[&bull;]</span><span><strong>C++ Parity &amp; Code Cleanup (Issue 007, <code>CURATENIE_COD.md</code>):</strong> 3rd-person player/gear, casings &amp; bullet decals, <code>sn_relief</code>/<code>sn_shader</code>, threaded grass <code>tufts()</code>, and drivable vehicles (<code>b3WheelJoint</code>).</span></li>
+        </ul>
+      </article>
+
+      <!-- Track 2 -->
+      <article class="track-card" data-track="render">
+        <div class="track-top">
+          <h3>2. HVIC Lighting, GPU Debris &amp; Weather</h3>
+          <span class="track-doc">TESTING §Q, §N &middot; ENGINE_PLAN</span>
+        </div>
+        <div class="progress-row">
+          <span>Visual &amp; Env Systems</span>
+          <div class="progress-bar"><div class="progress-fill" style="width: 78%;"></div></div>
+          <span>~78%</span>
+        </div>
+        <ul class="item-list">
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>3-Level HVIC Indirect GI:</strong> Hierarchical 32&times;16&times;32 m radiance grid (8/4/2 m), 4.0 energy cap, parent fallback, local invalidation on digging, and global 3D texture sampling (0.36 ms CPU).</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Vulkan Compute Debris &amp; VAT Crowds:</strong> <code>SnDebris</code> (up to 524K slots) with 96&times;96 relief heightmaps, landing/grenade emitters, 128 Box3D sentinels, plus <code>SnCrowd</code> GPU-animated zombies (70–256 m).</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Full Storm, Tornado &amp; Bar-Grabbing:</strong> Smooth procedural storm clouds, branching in-cloud lightning, storm fog (1.25 ms), tornado-spiraling rain (1.84 ms), fire propagation, and stamina bar-grabbing.</span></li>
+          <li class="road-item" data-status="wip"><span class="pill wip">[&rarr;]</span><span><strong>Heavy Storm Lifting &amp; Particle GI (S4, S5, N2):</strong> Extend tornado physics to vehicles/furniture, add dedicated interactive grab rails/co-op hold, and benchmark HVIC vs SDFGI/SSIL parity.</span></li>
+          <li class="road-item" data-status="plan"><span class="pill plan">[&bull;]</span><span><strong>Exterior HVIC Cascades &amp; Alpha Water:</strong> Multi-cascade outdoor HVIC, GPU compute HVIC promotion, 2.5D/SPH fluid step (15 Hz), and road bridges/caves.</span></li>
+        </ul>
+      </article>
+
+      <!-- Track 3 -->
+      <article class="track-card" data-track="net">
+        <div class="track-top">
+          <h3>3. Authoritative Server &amp; Multiplayer</h3>
+          <span class="track-doc">SERVER.md &middot; S1–S9</span>
+        </div>
+        <div class="progress-row">
+          <span>Server &amp; Netplay</span>
+          <div class="progress-bar"><div class="progress-fill" style="width: 74%;"></div></div>
+          <span>~74%</span>
+        </div>
+        <ul class="item-list">
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Unified <code>ServerSide</code> &amp; Noise Gate (S1–S4):</strong> Deterministic <code>LossyLink</code>, <code>SecureLink</code> (Noise <code>XXpsk3</code> PSK + mod fingerprint), 20 Hz filtered snapshots, and client prediction (0.000 m drift).</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Headless Dedicated UDP &amp; Player Streaming (S5, S5b, S6):</strong> <code>sn_tools serve</code>/<code>bot</code> (0.322 ms/tick @ 8 bots), pre-crypto socket rate limits, per-player chunk streaming, and token reconnect persistence.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>In-Game LAN Listen Server (S7a):</strong> Host/Stop UI button, remote blue player silhouettes with real snapshot yaw, and verified Windows-to-Linux LAN sessions.</span></li>
+          <li class="road-item" data-status="wip"><span class="pill wip">[&rarr;]</span><span><strong>Connect-by-IP Client Menu (S7b):</strong> Protocol 4 world-seed exchange in <code>Welcome</code>, client-mode <code>Play</code> via <code>Visitor</code> + <code>UdpLink</code>, IP/password inputs, and rejection reason HUD.</span></li>
+          <li class="road-item" data-status="plan"><span class="pill plan">[&bull;]</span><span><strong>Voxel Deltas (S4b), Master/NAT Relay (S9) &amp; Steam/EOS (S8):</strong> Postcard chunk-delta replication, <code>sn_tools master</code> shard browser with Noise static keys &amp; relay, and optional platform relays.</span></li>
+        </ul>
+      </article>
+
+      <!-- Track 4 -->
+      <article class="track-card" data-track="anticheat">
+        <div class="track-top">
+          <h3>4. Multi-Layer Server Anti-Cheat</h3>
+          <span class="track-doc">ANTI-CHEAT.md &middot; AC1–AC18</span>
+        </div>
+        <div class="progress-row">
+          <span>Security Layers</span>
+          <div class="progress-bar"><div class="progress-fill" style="width: 80%;"></div></div>
+          <span>~80%</span>
+        </div>
+        <ul class="item-list">
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Authority Raychecks &amp; <code>InputGuard</code> (Steps 1–2):</strong> Server <code>eye_plausible</code> (0.35 m), <code>line_clear</code> through glass/doors vs solid concrete, cooldown enforcement, and decaying anomaly scores.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>PVS Anti-Wallhack &amp; Audio Filter (Steps 3–4, 8):</strong> Multi-ray occlusion + RTT shoulder <code>peek_lead</code> (0 delayed corner steps @ 100 ms), fail-open unloaded terrain, and wall-attenuated sound delivery.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Network Veto, Evidence &amp; Socket Flood Cap (Steps 5, 7):</strong> Rolling <code>LinkQuality</code> auto-disables behavioral scoring during poor links, 16-incident logs, token whitelist, and 40.8K-pkt flood resilience.</span></li>
+          <li class="road-item" data-status="plan"><span class="pill plan">[&bull;]</span><span><strong>Passive Aim Telemetry (Step 9 / D2):</strong> 256-sample <code>AimWindow</code>, <code>pitch</code> in <code>Command::Move</code> (Protocol 3), requiring &ge;3/5 matching engagements with zero punitive false positives.</span></li>
+          <li class="road-item" data-status="plan"><span class="pill plan">[&bull;]</span><span><strong>Client Memory Hardening (Step 5 / Layer E):</strong> Bounded <code>Masked&lt;T&gt;</code> (ChaCha20 + <code>zeroize</code> on drop) &amp; randomized <code>MaskedTable</code> for local client display caches.</span></li>
+        </ul>
+      </article>
+
+      <!-- Track 5 -->
+      <article class="track-card" data-track="mods">
+        <div class="track-top">
+          <h3>5. Safe "Lego" Modding API</h3>
+          <span class="track-doc">MODS-TEST &middot; how-to-mod</span>
+        </div>
+        <div class="progress-row">
+          <span>Mod Ecosystem</span>
+          <div class="progress-bar"><div class="progress-fill" style="width: 90%;"></div></div>
+          <span>~90%</span>
+        </div>
+        <ul class="item-list">
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong><code>sn_mod_api 0.1</code> &amp; Sandboxed Host:</strong> Capability-declared <code>ModCtx</code>, version negotiation, <code>catch_unwind</code> isolation, 0.1 ms tick cap (3 overruns disable), and <code>mods.bin</code> state persistence.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Zero-Code <code>.snmod</code> Data Packs (Lego Design):</strong> <code>sn_tools modpack</code> builds/validates params, piecewise curves, and PNG/JPEG headers with CRC32 &amp; strict min/max bounds (20K fuzz tests: 0 panics).</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong>Reference Mod <code>sn_mod_baterie</code>:</strong> Storm lightning charge, 5-bar battery HUD override, cyan emissive glow, static arcs, and velocity-clamped ragdoll-safe shock pushes (&le; 4 m/s).</span></li>
+          <li class="road-item" data-status="plan"><span class="pill plan">[&bull;]</span><span><strong>Strict Data-Only Distribution Policy:</strong> Additional Lego curve/param slots for animations as consumers land; runtime DLL/script sideloading intentionally omitted for player safety.</span></li>
+        </ul>
+      </article>
+
+      <!-- Track 6 -->
+      <article class="track-card" data-track="rd">
+        <div class="track-top">
+          <h3>6. Standalone R&amp;D Prototypes</h3>
+          <span class="track-doc">Test-Containers &middot; 10 Crates</span>
+        </div>
+        <div class="progress-row">
+          <span>Research Validation</span>
+          <div class="progress-bar"><div class="progress-fill" style="width: 100%;"></div></div>
+          <span>100%</span>
+        </div>
+        <ul class="item-list">
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong><code>triplanar_destruction_test</code> &amp; <code>3d_gpu_stress</code>:</strong> 30K-prop procedural city @ 300 FPS (1.13 us Rust tick) and 2M 3D GPU particle bottleneck isolation (compute vs geometry/overdraw).</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong><code>cut_2d_*</code> &amp; <code>particles_pages_test</code>:</strong> Eliminated 64 MB/frame <code>MultiMesh</code> bottlenecks via VRAM SSBO compute (2M particles @ 283–300 FPS, 0 B idle upload, 0.64 ms sparse pages).</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong><code>hvic-*</code> &amp; <code>hvic-dgs-no-godot</code>:</strong> Validated bitwise IEEE-754 shader translation, DGS culling (66.7% empty cells skipped), dynamic stress, incremental collapse coupling, and pure <code>wgpu</code> 5.90 us compute.</span></li>
+          <li class="road-item" data-status="done"><span class="pill done">[✓]</span><span><strong><code>collision_test</code> &amp; <code>construction-system-test</code>:</strong> Verified swept anti-tunneling, closed 6-facet hexagonal prism validation, and event-driven support collapse in Godot 4.7.2 Forward+ (1482–1987 FPS).</span></li>
+        </ul>
+      </article>
+
+    </section>
+
+    <!-- Git Commit Milestone Timeline -->
+    <section class="panel-box filter-section" data-section="done" aria-label="Git Commit History">
+      <div class="panel-head">
+        <h2>Verified Git Milestone Log (Branch <code>bevy-core</code>)</h2>
+        <span class="panel-note">Dec 1 &ndash; Dec 7, 2026 &middot; 252 Total Commits</span>
+      </div>
+      <ul class="git-list">
+        <li class="git-row">
+          <span class="git-date">2026-12-07</span>
+          <span class="git-hash">2fbf317</span>
+          <span class="git-msg"><strong>S7a Listen Server &amp; Player Streaming:</strong> In-game LAN host UI, UDP snapshots carrying real player yaw, and per-player terrain chunk loading (<code>ea844fd</code>).</span>
+        </li>
+        <li class="git-row">
+          <span class="git-date">2026-12-07</span>
+          <span class="git-hash">7ef5fb8</span>
+          <span class="git-msg"><strong>Anti-Cheat Steps 7 &amp; 8:</strong> RTT shoulder <code>peek_lead</code>, fail-open unloaded terrain, rolling <code>LinkQuality</code> veto, incident evidence logs, and configurable kick/whitelist (<code>95bec92</code>).</span>
+        </li>
+        <li class="git-row">
+          <span class="git-date">2026-12-07</span>
+          <span class="git-hash">52c21f0</span>
+          <span class="git-msg"><strong>Authoritative UDP Server S1–S6:</strong> <code>sn_tools serve</code>/<code>bot</code>, Noise <code>XXpsk3</code> gate, 20 Hz PVS snapshots, client prediction, pre-crypto flood caps, and token reconnect (<code>4e1973e</code>, <code>3cc1de6</code>, <code>fd47d16</code>).</span>
+        </li>
+        <li class="git-row">
+          <span class="git-date">2026-12-07</span>
+          <span class="git-hash">c0c296c</span>
+          <span class="git-msg"><strong>Lego Modding &amp; <code>.snmod</code> Packs:</strong> Delivered <code>sn_mod_api</code>, panic/budget isolation, binary packs with 20K fuzz tests, and <code>sn_mod_baterie</code> (<code>c2ed6f5</code>, <code>974650d</code>).</span>
+        </li>
+        <li class="git-row">
+          <span class="git-date">2026-12-06</span>
+          <span class="git-hash">68ece2c</span>
+          <span class="git-msg"><strong>GPU Compute Debris, Sentinels &amp; CPU Audit:</strong> Added <code>SnDebris</code> Vulkan shaders up to 524K slots, 96&times;96 relief map, 128 Box3D sentinels, and cut CPU tick from 0.77 to 0.53 ms (<code>091606c</code>, <code>9f104aa</code>, <code>1ed2ce8</code>).</span>
+        </li>
+        <li class="git-row">
+          <span class="git-date">2026-12-06</span>
+          <span class="git-hash">bbbe047</span>
+          <span class="git-msg"><strong>Stutter Fixes, Async Remesh &amp; HVIC GI:</strong> Off-thread <code>sn-water</code>, worker demolition remesh (24 &rarr; 4.8 ms), F7 profiler, interpolated camera, 3-level HVIC GI, and VAT zombie crowds (<code>291eebc</code>, <code>ade4475</code>, <code>7907ce5</code>, <code>a1eb6d9</code>).</span>
+        </li>
+        <li class="git-row">
+          <span class="git-date">2026-12-01</span>
+          <span class="git-hash">cdffd4c</span>
+          <span class="git-msg"><strong>Pure Rust Bridge &amp; <code>sn_box3d</code> Foundation:</strong> Linked Box3D from Rust (F0–F5 parity), ported light engine &amp; seed+delta POIs, removed Bevy/avian3d duplicate client, and initialized <code>sn_gd</code> (<code>5e17462</code>, <code>f4d96c3</code>, <code>e40cb2b</code>, <code>0fb7952</code>).</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Trigs Interactive &middot; <a href="./index.html">Back to Studio Overview</a>
+  </footer>
+
+  <script>
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const roadItems = document.querySelectorAll(".road-item");
+    const trackCards = document.querySelectorAll(".track-card");
+    const filterSections = document.querySelectorAll(".filter-section");
+
+    function applyFilter(mode) {
+      filterBtns.forEach((b) => b.classList.toggle("active", b.getAttribute("data-filter") === mode));
+
+      filterSections.forEach((sec) => {
+        const tag = sec.getAttribute("data-section");
+        if (mode === "all") {
+          sec.classList.remove("hidden");
+        } else {
+          sec.classList.toggle("hidden", tag !== mode);
+        }
+      });
+
+      const trackMode = mode !== "bench";
+      trackCards.forEach((card) => {
+        if (!trackMode) {
+          card.classList.add("hidden");
+          return;
+        }
+        let visibleCount = 0;
+        card.querySelectorAll(".road-item").forEach((item) => {
+          const st = item.getAttribute("data-status");
+          const show = mode === "all" || st === mode;
+          item.classList.toggle("hidden", !show);
+          if (show) visibleCount += 1;
+        });
+        card.classList.toggle("hidden", visibleCount === 0);
+      });
+    }
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        applyFilter(btn.getAttribute("data-filter"));
+      });
+    });
+  </script>
+</body>
+</html>
