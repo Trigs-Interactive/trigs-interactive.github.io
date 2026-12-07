@@ -64,17 +64,57 @@
       width: 100%;
       max-width: 1020px;
       margin: 0 auto;
-      padding: 3.25rem 1.5rem;
+      padding: 2.75rem 1.5rem 3.25rem;
       flex: 1;
     }
 
     header {
+      border: 1px solid var(--border);
       border-bottom: 1px solid var(--border);
-      margin-bottom: 2.25rem;
-      background: rgba(13, 15, 18, 0.55);
-      backdrop-filter: blur(4px);
+      margin-bottom: 2rem;
+      background: rgba(13, 15, 18, 0.62);
+      backdrop-filter: blur(6px);
       padding: 1.5rem;
       border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+    }
+
+    .header-main {
+      flex: 1 1 520px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--muted);
+      background: #1a2029;
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 4px;
+      transition: all 0.15s ease;
+    }
+
+    .nav-link:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .nav-link.active {
+      color: var(--text);
+      background: var(--accent-dim);
+      border-color: var(--accent);
     }
 
     .badge {
@@ -92,7 +132,7 @@
     }
 
     h1 {
-      font-size: clamp(2rem, 5vw, 3.1rem);
+      font-size: clamp(2rem, 5vw, 3.05rem);
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
@@ -101,16 +141,16 @@
 
     .subtitle {
       color: var(--muted);
-      font-size: 1.08rem;
-      margin-top: 0.7rem;
-      max-width: 720px;
+      font-size: 1.04rem;
+      margin-top: 0.65rem;
+      max-width: 680px;
     }
 
     .split-showcase {
       display: grid;
       grid-template-columns: 1.15fr 1fr;
       gap: 1.25rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.5rem;
       align-items: stretch;
     }
 
@@ -162,15 +202,15 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-top: 1.1rem;
+      margin-top: 1.15rem;
     }
 
     .tag {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text);
       background: #1e242e;
       border: 1px solid var(--border);
-      padding: 0.25rem 0.65rem;
+      padding: 0.25rem 0.62rem;
       border-radius: 3px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     }
@@ -231,11 +271,55 @@
       color: var(--text);
     }
 
+    /* Snapshot KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--panel);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.95rem 1.1rem;
+    }
+
+    .kpi-val {
+      font-size: 1.28rem;
+      font-weight: 800;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.25;
+    }
+
+    .kpi-val.accent {
+      color: var(--accent);
+    }
+
+    .kpi-val.done {
+      color: var(--done);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.22rem;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.25rem;
-      margin-bottom: 2.25rem;
+      margin-bottom: 1.5rem;
     }
 
     .card {
@@ -243,7 +327,7 @@
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 1.5rem;
+      padding: 1.45rem;
     }
 
     .card h2 {
@@ -256,150 +340,56 @@
 
     .card p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
     }
 
-    /* Devlog & Architecture Roadmap */
-    .devlog-box {
+    /* Clean Highlights + CTA */
+    .highlights-box {
       background: var(--panel);
       backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 1.65rem;
-      margin-bottom: 2.25rem;
+      padding: 1.55rem 1.65rem;
+      margin-bottom: 1.5rem;
     }
 
-    .devlog-header {
+    .highlights-header {
       display: flex;
       justify-content: space-between;
       align-items: baseline;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin-bottom: 1.25rem;
       padding-bottom: 0.75rem;
+      margin-bottom: 1rem;
       border-bottom: 1px solid var(--border);
     }
 
-    .devlog-header h2 {
-      font-size: 0.9rem;
+    .highlights-header h2 {
+      font-size: 0.88rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent);
     }
 
-    .devlog-note {
+    .highlights-meta {
       font-size: 0.78rem;
       color: var(--muted);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .subsystems-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 1rem;
-      margin-bottom: 1.5rem;
-    }
-
-    .sub-card {
-      background: rgba(13, 15, 18, 0.62);
-      border: 1px solid var(--border);
-      border-radius: 5px;
-      padding: 1rem 1.1rem;
-    }
-
-    .sub-card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.5rem;
-      margin-bottom: 0.45rem;
-    }
-
-    .sub-card h3 {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .rate-pill {
-      font-size: 0.7rem;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(217, 119, 36, 0.3);
-      padding: 0.12rem 0.45rem;
-      border-radius: 3px;
-      white-space: nowrap;
-    }
-
-    .sub-card p {
-      font-size: 0.87rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-
-    .log-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 1.35rem;
-    }
-
-    .log-item {
-      border-left: 2px solid var(--border);
-      padding-left: 1rem;
-    }
-
-    .log-item.latest {
-      border-left-color: var(--accent);
-    }
-
-    .log-meta {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.35rem;
-    }
-
-    .log-build {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    }
-
-    .log-date {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-
-    .log-badge {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-      background: var(--accent-dim);
-      border: 1px solid rgba(217, 119, 36, 0.35);
-      padding: 0.1rem 0.45rem;
-      border-radius: 3px;
     }
 
     .milestone-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.42rem;
-      margin-top: 0.45rem;
+      gap: 0.52rem;
     }
 
     .milestone-list li {
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--muted);
       display: flex;
       align-items: flex-start;
-      gap: 0.55rem;
+      gap: 0.6rem;
     }
 
     .check-done {
@@ -409,22 +399,23 @@
       flex-shrink: 0;
     }
 
-    .check-next {
-      color: var(--accent);
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-weight: 700;
-      flex-shrink: 0;
-    }
-
-    .roadmap-bar {
-      margin-top: 1.4rem;
+    .roadmap-footer-row {
+      margin-top: 1.25rem;
       padding-top: 1.1rem;
       border-top: 1px solid var(--border);
       display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .roadmap-seq {
+      display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.6rem;
-      font-size: 0.84rem;
+      gap: 0.45rem;
+      font-size: 0.82rem;
       color: var(--muted);
     }
 
@@ -432,10 +423,29 @@
       background: #1a2029;
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 0.25rem 0.6rem;
+      padding: 0.2rem 0.55rem;
       border-radius: 3px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.78rem;
+      font-size: 0.75rem;
+    }
+
+    a.cta-btn {
+      display: inline-block;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0.65rem 1.2rem;
+      border-radius: 4px;
+      color: var(--text);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent);
+      transition: background 0.15s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    a.cta-btn:hover {
+      background: rgba(217, 119, 36, 0.28);
+      transform: translateY(-1px);
     }
 
     .channels-box {
@@ -449,7 +459,7 @@
     .links {
       display: flex;
       flex-wrap: wrap;
-      gap: 1rem;
+      gap: 0.85rem;
       margin-top: 0.85rem;
     }
 
@@ -458,7 +468,7 @@
       text-decoration: none;
       font-size: 0.9rem;
       font-weight: 600;
-      padding: 0.65rem 1.15rem;
+      padding: 0.62rem 1.15rem;
       border-radius: 4px;
       border: 1px solid var(--border);
       color: var(--text);
@@ -484,11 +494,18 @@
 <body class="bg-pic2">
   <main class="container">
     <header>
-      <div class="badge">Independent Game Studio</div>
-      <h1>Trigs Interactive</h1>
-      <p class="subtitle">
-        Systemic voxel survival worlds, stylized ink &amp; HVIC lighting pipelines, authoritative Noise-encrypted multiplayer, and deterministic native Rust engine engineering.
-      </p>
+      <div class="header-main">
+        <div class="badge">Independent Game Studio</div>
+        <h1>Trigs Interactive</h1>
+        <p class="subtitle">
+          Systemic voxel survival worlds, stylized ink &amp; HVIC lighting pipelines, authoritative Noise-encrypted multiplayer, and deterministic native Rust engine engineering.
+        </p>
+      </div>
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a class="nav-link active" href="./index.html">Overview</a>
+        <a class="nav-link" href="./roadmap.html">Roadmap &amp; Benchmarks</a>
+        <a class="nav-link" href="https://github.com/Trigs-Interactive" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </header>
 
     <section class="split-showcase">
@@ -499,11 +516,11 @@
             <span class="status">In Development · Alpha</span>
           </div>
           <p style="color: var(--muted);">
-            A dark voxel survival sandbox driven by a pure Rust simulation core (<code>sn_core</code> + <code>sn_gd</code> GDExtension, zero GDScript/C#) rendering in Godot 4.7.2 Forward+, backed by Rust-driven Box3D physics, Vulkan compute debris, authoritative Noise UDP netplay, and zero-code <code>.snmod</code> modding — running at 500–620+ FPS on desktop hardware.
+            A dark voxel survival sandbox powered by a pure Rust simulation core (<code>sn_core</code> + <code>sn_gd</code> GDExtension, zero GDScript/C#) rendering in Godot 4.7.2 Forward+, backed by Rust-driven Box3D physics (<code>sn_box3d</code>), Vulkan compute debris, authoritative Noise UDP netplay, and zero-code <code>.snmod</code> modding.
           </p>
         </div>
         <div class="tags">
-          <span class="tag">Rust (gdext)</span>
+          <span class="tag">Rust (gdext 0.5.6)</span>
           <span class="tag">Box3D (sn_box3d)</span>
           <span class="tag">Godot 4.7.2 / Vulkan</span>
           <span class="tag">Noise UDP Netplay</span>
@@ -524,144 +541,79 @@
       </div>
     </section>
 
+    <section class="kpi-strip" aria-label="Measured runtime snapshot">
+      <div class="kpi-card">
+        <div class="kpi-val done">507–629 FPS</div>
+        <div class="kpi-label">RX 9070 XT · 1600×900 Forward+ (1.63–2.00 ms)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val accent">0.53 ms / 0.31 ms</div>
+        <div class="kpi-label">Rust Core Tick (Flying vs Idle)</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">214 / 217</div>
+        <div class="kpi-label">Automated Cargo Unit &amp; Net Tests Green</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-val">252 Commits</div>
+        <div class="kpi-label">Branch bevy-core · Dec 7, 2026</div>
+      </div>
+    </section>
+
     <section class="grid">
       <div class="card">
         <h2>Pure Rust Core</h2>
         <p>
-          Deterministic 60 Hz simulation in <code>sn_core</code> driving <code>sn_box3d</code> rigid bodies &amp; ragdolls, threaded terrain remeshing and water workers, camera physics interpolation, and 214+ automated unit tests.
+          Deterministic 60 Hz simulation in <code>sn_core</code> driving <code>sn_box3d</code> rigid bodies &amp; ragdolls, worker-threaded water &amp; chunk remeshing, interpolated cameras, and smooth surface-nets terrain.
         </p>
       </div>
       <div class="card">
         <h2>Stylized GPU Pipeline</h2>
         <p>
-          Zero-raytracing Forward+ visuals combining <code>comic_post</code> outlines, 3-level HVIC indirect irradiance caching (4.0 energy cap), Vulkan compute debris up to 524K slots, and VAT-instanced distant zombie hordes.
+          Zero-raytracing Forward+ visuals combining 3-level HVIC indirect lighting (4.0 energy cap), <code>SnDebris</code> compute particles up to 524K slots, <code>SnCrowd</code> VAT hordes, and dynamic storms.
         </p>
       </div>
       <div class="card">
         <h2>Netplay, Anti-Cheat &amp; Mods</h2>
         <p>
-          Unified authoritative server (headless &amp; in-game LAN host) over Noise <code>XXpsk3</code> UDP, ping-aware PVS anti-wallhack &amp; audio filtering, plus safe data-only <code>.snmod</code> packs with strict bounds.
+          Unified authoritative server (dedicated UDP &amp; LAN listen host) with Noise <code>XXpsk3</code> encryption, ping-aware PVS anti-wallhack &amp; evidence scoring, and safe data-only <code>.snmod</code> packs.
         </p>
       </div>
     </section>
 
-    <section class="devlog-box" aria-label="Devlog and Alpha Updates">
-      <div class="devlog-header">
-        <h2>Devlog &amp; Alpha Updates — Engine Subsystems</h2>
-        <span class="devlog-note">Updated Dec 7, 2026 · 507–629 FPS (RX 9070 XT, 1600×900) · 214/217 Tests Green</span>
+    <section class="highlights-box" aria-label="Latest engineering highlights">
+      <div class="highlights-header">
+        <h2>Latest Milestone · Pure Rust Runtime, Netplay &amp; Mod API</h2>
+        <span class="highlights-meta">Dec 7, 2026 · Build 2fbf317</span>
       </div>
-
-      <div class="subsystems-grid">
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h3>Core &amp; Box3D (sn_box3d)</h3>
-            <span class="rate-pill">60 Hz · 0.53 ms</span>
-          </div>
-          <p>
-            Rust-driven Box3D solver with 4-substep fixed ticks, structural BFS collapse chunks (&le;24 blocks), 128 physical damage sentinels, threaded demolition remeshing (24 ms &rarr; 4.8 ms), and smooth camera interpolation.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h3>GPU Debris &amp; HVIC GI</h3>
-            <span class="rate-pill">0.022–0.127 ms GPU</span>
-          </div>
-          <p>
-            Compute-shader debris (65K/131K/262K profile caps, tested to 524K) with 96&times;96 relief heightmaps, 3-level HVIC indirect lighting (32&times;16&times;32 m, 4.0 cap, local invalidation), and <code>SnCrowd</code> VAT hordes (70–256 m).
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h3>Authoritative Server &amp; LAN</h3>
-            <span class="rate-pill">20 Hz · Noise UDP</span>
-          </div>
-          <p>
-            Single <code>ServerSide</code> running loopback SP, headless dedicated server (<code>sn_tools serve</code>, 0.322 ms/tick &amp; 5.4 KB/s per client with 8 bots), and in-game LAN listen hosting with per-player terrain streaming and token reconnection.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h3>Server-Side Anti-Cheat</h3>
-            <span class="rate-pill">&lt; 0.16 ms/pass</span>
-          </div>
-          <p>
-            PVS occlusion <code>Relevance</code> with RTT-scaled shoulder peek-lead and fail-open chunks, server raycast &amp; wall-attenuated sound filtering, <code>InputGuard</code> evidence scoring, and automatic poor-network veto.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h3>Safe "Lego" Mod API</h3>
-            <span class="rate-pill">sn_mod_api 0.1</span>
-          </div>
-          <p>
-            Zero-code <code>.snmod</code> binary packs (CRC32, 1 MiB cap, strict parameter/curve/image bounds, 20,000 corrupt-file fuzz test with 0 panics) plus capability-gated Rust mods isolated to 0.1 ms/tick.
-          </p>
-        </div>
-
-        <div class="sub-card">
-          <div class="sub-card-head">
-            <h3>Hydro, Aero &amp; Weather</h3>
-            <span class="rate-pill">Threaded</span>
-          </div>
-          <p>
-            Off-thread water strip meshing (<code>sn-water</code>), storm clouds (1.25 ms/frame), tornado-curved rain &amp; airborne debris (1.84 ms/frame), bar-grabbing with stamina, and 3 auto-detected quality profiles (<code>F6</code>).
-          </p>
-        </div>
-      </div>
-
-      <ul class="log-list">
-        <li class="log-item latest">
-          <div class="log-meta">
-            <span class="log-build">Alpha Build · Pure Rust GDExtension, Netplay, Anti-Cheat, GPU Debris &amp; Mod API</span>
-            <span class="log-date">Dec 7, 2026</span>
-            <span class="log-badge">Latest</span>
-          </div>
-          <ul class="milestone-list">
-            <li><span class="check-done">[✓]</span><span><strong>Pure Rust Godot 4.7.2 Runtime &amp; Frame Pacing:</strong> Moved active runtime to <code>sn_core</code> + <code>sn_gd.dll</code> (507–629 FPS at 1600&times;900 on RX 9070 XT, 1.63–2.00 ms avg frame). Offloaded water generation (<code>sn-water</code>, eliminating 12.6 ms spikes) and demolition remeshing (24 ms &rarr; 4.8 ms) to worker threads, optimized CPU tick from 0.77 ms to 0.53 ms flying (0.31 ms idle), and shipped camera physics interpolation (0 zero-step frames over 850 frames) plus live <code>F7</code> profiler &amp; <code>perf.log</code>.</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>GPU Compute Debris, HVIC GI &amp; VAT Hordes:</strong> Shipped <code>SnDebris</code> compute particles (131K default at 0.022 ms GPU; 262K high profile at 0.045 ms; 524K stress at 0.127 ms) with 96&times;96 ground relief maps and 128 Box3D damage sentinels, 3-level HVIC indirect lighting (0.36 ms CPU, 4.0 energy cap), and <code>SnCrowd</code> GPU-animated distant zombie hordes.</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>Authoritative Multiplayer &amp; In-Game LAN Host (S1–S7a):</strong> Built Noise <code>XXpsk3</code> UDP transport, <code>sn_tools serve</code> headless server, and in-game <code>Play::host</code> LAN hosting with 20 Hz snapshots, client prediction &amp; reconciliation (0.000 m correction over real LAN), per-player terrain streaming (<code>S5b</code>), and token persistence across restarts (0.322 ms/tick &amp; 5.4 KB/s per client with 8 bots).</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>Multi-Layer Anti-Cheat (Steps 1–8):</strong> Implemented server-side PVS occlusion <code>Relevance</code> with RTT-scaled shoulder peek-lead (0 delayed corner steps at 100 ms ping) and fail-open checks, wall-filtered spatial audio, <code>InputGuard</code> incident evidence ring, token whitelist, configurable <code>kick_score</code>, and poor-link veto (RTT &gt; 150 ms / jitter &gt; 25 ms / loss &gt; 2%). Verified against 40,800 random UDP flood datagrams with 0 panics.</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>"Lego" Modding System (<code>sn_mod_api 0.1</code>):</strong> Shipped code-free <code>.snmod</code> binary data packs (<code>sn_tools modpack</code>, CRC32, strict range checks, 0 panics across 20,000 corrupted-file fuzz tests) and panic/budget-isolated Rust mods validated via <code>sn_mod_baterie</code> (lightning charge &amp; battery HUD).</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>Standalone R&amp;D Benchmarks (<code>Test-Containers</code>):</strong> Built isolated Rust/Godot/<code>wgpu</code> testbeds validating 30K-prop triplanar destruction (300 FPS), 2M VRAM GPU particles (283–300 FPS), Godot-free HVIC + Dynamic Gaussian Splatting (5.90 &mu;s compute in pure <code>wgpu</code>), and swept multi-mode collision (<code>sn_collision</code>).</span></li>
-            <li><span class="check-next">[→]</span><span><strong>In Progress:</strong> In-menu IP Connect client (<code>S7b</code>, Protocol 4), voxel delta snapshots (<code>S4b</code>), master server browser &amp; NAT relay (<code>S9</code>), multi-engagement aim telemetry (<code>D2</code>), and startup frame-spike cleanup.</span></li>
-          </ul>
-        </li>
-
-        <li class="log-item">
-          <div class="log-meta">
-            <span class="log-build">Alpha Build · Environment, Physics &amp; Combat Pass</span>
-            <span class="log-date">Nov 30, 2026</span>
-          </div>
-          <ul class="milestone-list">
-            <li><span class="check-done">[✓]</span><span><strong>Unified Box3D Physics:</strong> Removed legacy Jolt dependency; scaled Box3D solver up to 8 worker threads with continuous collision (<code>isBullet</code>), <code>b3World_Explode</code> grenade blasts, and 4&sup3; triangle terrain meshes (cutting max slide jitter from 5.2 m/s to 0.012 m/s).</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>Water &amp; Flora Layers:</strong> Shipped lake buoyancy/swimming, seeded river flow currents, and wind/footstep-reactive grass &amp; bush instancing (+0.11 ms/frame at 720p on RX 9070 XT).</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>Structural Collapse &amp; Parametric Blocks:</strong> Added wood/stone half-slabs and 4-way ramps, real-time F3 load overlays, and multi-block Box3D wall collapse chunks.</span></li>
-            <li><span class="check-done">[✓]</span><span><strong>Ballistics &amp; 240 Hz Weapon Rig:</strong> Implemented muzzle velocity, drag, material penetration/ricochet, 6-axis spring inertia, wall-pullback, and mass-scaled melee hitstop (28–90 ms).</span></li>
-          </ul>
-        </li>
+      <ul class="milestone-list">
+        <li><span class="check-done">[✓]</span><span><strong>Godot 4.7.2 Rust Bridge &amp; Performance:</strong> Eliminated 12.6 ms water spikes (<code>sn-water</code> thread), moved demolition remeshing off the main thread (24 ms &rarr; 4.8 ms), and shipped camera physics interpolation plus live <code>F7</code> telemetry.</span></li>
+        <li><span class="check-done">[✓]</span><span><strong>HVIC GI, GPU Debris &amp; Distant VAT Crowds:</strong> Integrated 3-level HVIC irradiance (0.36 ms CPU), Vulkan compute debris (0.022–0.127 ms GPU) with 96&times;96 relief heightmaps &amp; 128 Box3D sentinels, and GPU-instanced zombie hordes.</span></li>
+        <li><span class="check-done">[✓]</span><span><strong>Authoritative UDP Server &amp; Anti-Cheat (S1–S7a, Steps 1–8):</strong> Shipped <code>sn_tools serve</code> (0.322 ms/tick, 5.4 KB/s per client), in-game LAN listen hosting, per-player terrain streaming, RTT-scaled PVS anti-wallhack, and poor-link veto.</span></li>
+        <li><span class="check-done">[✓]</span><span><strong>Safe "Lego" Modding (<code>sn_mod_api 0.1</code>):</strong> Delivered verified binary <code>.snmod</code> packs (CRC32, 0 panics across 20,000 corrupt fuzz tests) and isolated Rust mods validated with <code>sn_mod_baterie</code>.</span></li>
       </ul>
 
-      <div class="roadmap-bar">
-        <span>Active Roadmap Sequence:</span>
-        <span class="roadmap-step">1. Connect-by-IP Client (S7b)</span>
-        <span>&rarr;</span>
-        <span class="roadmap-step">2. Voxel Delta Snapshots (S4b)</span>
-        <span>&rarr;</span>
-        <span class="roadmap-step">3. Master Browser &amp; NAT Relay (S9)</span>
-        <span>&rarr;</span>
-        <span class="roadmap-step">4. Startup Polish &amp; Aim Telemetry (D2)</span>
+      <div class="roadmap-footer-row">
+        <div class="roadmap-seq">
+          <span>Up Next:</span>
+          <span class="roadmap-step">S7b IP Connect</span>
+          <span>&rarr;</span>
+          <span class="roadmap-step">S4b Voxel Deltas</span>
+          <span>&rarr;</span>
+          <span class="roadmap-step">S9 Master &amp; NAT Relay</span>
+          <span>&rarr;</span>
+          <span class="roadmap-step">D2 Aim Telemetry</span>
+        </div>
+        <a class="cta-btn" href="./roadmap.html">Open Full Roadmap &amp; Benchmarks &rarr;</a>
       </div>
     </section>
 
     <section class="channels-box">
       <h2 style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted);">
-        Studio Channels
+        Studio Channels &amp; Documentation
       </h2>
       <div class="links">
+        <a class="btn" href="./roadmap.html">Full Roadmap &amp; Git Timeline</a>
         <a class="btn" href="https://github.com/Trigs-Interactive" target="_blank" rel="noopener">GitHub Organization</a>
         <a class="btn" href="mailto:jonny199292@gmail.com">Contact Studio</a>
       </div>
