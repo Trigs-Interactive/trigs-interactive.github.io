@@ -103,7 +103,7 @@
       color: var(--muted);
       font-size: 1.08rem;
       margin-top: 0.7rem;
-      max-width: 680px;
+      max-width: 720px;
     }
 
     .split-showcase {
@@ -330,6 +330,7 @@
       border: 1px solid rgba(217, 119, 36, 0.3);
       padding: 0.12rem 0.45rem;
       border-radius: 3px;
+      white-space: nowrap;
     }
 
     .sub-card p {
@@ -342,7 +343,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
+      gap: 1.35rem;
     }
 
     .log-item {
@@ -389,7 +390,7 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.42rem;
       margin-top: 0.45rem;
     }
 
@@ -486,7 +487,7 @@
       <div class="badge">Independent Game Studio</div>
       <h1>Trigs Interactive</h1>
       <p class="subtitle">
-        Systemic survival worlds, stylized ink &amp; cross-hatch rendering pipelines, and deterministic native C++20 / Rust engine engineering.
+        Systemic voxel survival worlds, stylized ink &amp; HVIC lighting pipelines, authoritative Noise-encrypted multiplayer, and deterministic native Rust engine engineering.
       </p>
     </header>
 
@@ -498,15 +499,16 @@
             <span class="status">In Development · Alpha</span>
           </div>
           <p style="color: var(--muted);">
-            A dark survival sandbox powered by a custom C++20 &amp; Rust C-ABI bridge into Godot 4, backed exclusively by multi-threaded Box3D physics and a zero-raytracing stylized shader pipeline targeting 240+ FPS on modern desktop hardware.
+            A dark voxel survival sandbox driven by a pure Rust simulation core (<code>sn_core</code> + <code>sn_gd</code> GDExtension, zero GDScript/C#) rendering in Godot 4.7.2 Forward+, backed by Rust-driven Box3D physics, Vulkan compute debris, authoritative Noise UDP netplay, and zero-code <code>.snmod</code> modding — running at 500–620+ FPS on desktop hardware.
           </p>
         </div>
         <div class="tags">
-          <span class="tag">C++20</span>
-          <span class="tag">Rust</span>
-          <span class="tag">Box3D (8-Thread)</span>
-          <span class="tag">Vulkan / Godot 4</span>
-          <span class="tag">Custom Shaders</span>
+          <span class="tag">Rust (gdext)</span>
+          <span class="tag">Box3D (sn_box3d)</span>
+          <span class="tag">Godot 4.7.2 / Vulkan</span>
+          <span class="tag">Noise UDP Netplay</span>
+          <span class="tag">HVIC GI + GPU Debris</span>
+          <span class="tag">.snmod Lego API</span>
         </div>
       </div>
 
@@ -524,21 +526,21 @@
 
     <section class="grid">
       <div class="card">
-        <h2>Engine Architecture</h2>
+        <h2>Pure Rust Core</h2>
         <p>
-          Deterministic multi-threaded Rust subsystems linked over <code>WorldEnvBus</code>, unified Box3D rigid-body physics, and low-overhead voxel terrain meshes.
+          Deterministic 60 Hz simulation in <code>sn_core</code> driving <code>sn_box3d</code> rigid bodies &amp; ragdolls, threaded terrain remeshing and water workers, camera physics interpolation, and 214+ automated unit tests.
         </p>
       </div>
       <div class="card">
-        <h2>Stylized Visuals</h2>
+        <h2>Stylized GPU Pipeline</h2>
         <p>
-          Ink outlines (<code>comic_post</code>), zone-driven shader modulation, 3D radiance grids, and directional window light shafts without costly screen-space raytracing.
+          Zero-raytracing Forward+ visuals combining <code>comic_post</code> outlines, 3-level HVIC indirect irradiance caching (4.0 energy cap), Vulkan compute debris up to 524K slots, and VAT-instanced distant zombie hordes.
         </p>
       </div>
       <div class="card">
-        <h2>Interactive Worlds</h2>
+        <h2>Netplay, Anti-Cheat &amp; Mods</h2>
         <p>
-          Flowing rivers and lakes, wind-reactive flora, structural load collapse, material ballistics, and voxel-occluded acoustics.
+          Unified authoritative server (headless &amp; in-game LAN host) over Noise <code>XXpsk3</code> UDP, ping-aware PVS anti-wallhack &amp; audio filtering, plus safe data-only <code>.snmod</code> packs with strict bounds.
         </p>
       </div>
     </section>
@@ -546,67 +548,67 @@
     <section class="devlog-box" aria-label="Devlog and Alpha Updates">
       <div class="devlog-header">
         <h2>Devlog &amp; Alpha Updates — Engine Subsystems</h2>
-        <span class="devlog-note">Updated Nov 30, 2026 · Target 240+ FPS</span>
+        <span class="devlog-note">Updated Dec 7, 2026 · 507–629 FPS (RX 9070 XT, 1600×900) · 214/217 Tests Green</span>
       </div>
 
       <div class="subsystems-grid">
         <div class="sub-card">
           <div class="sub-card-head">
-            <h3>HydroEngine</h3>
-            <span class="rate-pill">60 Hz</span>
+            <h3>Core &amp; Box3D (sn_box3d)</h3>
+            <span class="rate-pill">60 Hz · 0.53 ms</span>
           </div>
           <p>
-            Lakes &amp; seeded riverbeds, surface flow advection, material buoyancy/drag for Box3D bodies, and voxel roof-occlusion rain &amp; wetness maps.
+            Rust-driven Box3D solver with 4-substep fixed ticks, structural BFS collapse chunks (&le;24 blocks), 128 physical damage sentinels, threaded demolition remeshing (24 ms &rarr; 4.8 ms), and smooth camera interpolation.
           </p>
         </div>
 
         <div class="sub-card">
           <div class="sub-card-head">
-            <h3>Aero &amp; ThermoEngine</h3>
-            <span class="rate-pill">30 Hz / 10 Hz</span>
+            <h3>GPU Debris &amp; HVIC GI</h3>
+            <span class="rate-pill">0.022–0.127 ms GPU</span>
           </div>
           <p>
-            Wind gusts driving slanted rain, swaying trees, grass bending, and bullet drift, paired with voxel fire propagation and player thermal exposure.
+            Compute-shader debris (65K/131K/262K profile caps, tested to 524K) with 96&times;96 relief heightmaps, 3-level HVIC indirect lighting (32&times;16&times;32 m, 4.0 cap, local invalidation), and <code>SnCrowd</code> VAT hordes (70–256 m).
           </p>
         </div>
 
         <div class="sub-card">
           <div class="sub-card-head">
-            <h3>StructuralEngine</h3>
-            <span class="rate-pill">Event-Driven</span>
+            <h3>Authoritative Server &amp; LAN</h3>
+            <span class="rate-pill">20 Hz · Noise UDP</span>
           </div>
           <p>
-            Load &amp; lateral overhang solver with 3-second fracture warnings, chain collapses, and detachable wall chunks (up to 24 blocks) simulated as Box3D bodies.
+            Single <code>ServerSide</code> running loopback SP, headless dedicated server (<code>sn_tools serve</code>, 0.322 ms/tick &amp; 5.4 KB/s per client with 8 bots), and in-game LAN listen hosting with per-player terrain streaming and token reconnection.
           </p>
         </div>
 
         <div class="sub-card">
           <div class="sub-card-head">
-            <h3>RadianceLightEngine</h3>
-            <span class="rate-pill">3D DDA</span>
+            <h3>Server-Side Anti-Cheat</h3>
+            <span class="rate-pill">&lt; 0.16 ms/pass</span>
           </div>
           <p>
-            Darkened interior roofs, breach light shafts, flashlight &amp; lamp visibility queries for zombie sightlines, plus runtime RGB/contrast calibration.
+            PVS occlusion <code>Relevance</code> with RTT-scaled shoulder peek-lead and fail-open chunks, server raycast &amp; wall-attenuated sound filtering, <code>InputGuard</code> evidence scoring, and automatic poor-network veto.
           </p>
         </div>
 
         <div class="sub-card">
           <div class="sub-card-head">
-            <h3>AcousticSoundEngine</h3>
-            <span class="rate-pill">3D DDA</span>
+            <h3>Safe "Lego" Mod API</h3>
+            <span class="rate-pill">sn_mod_api 0.1</span>
           </div>
           <p>
-            Voxel wall attenuation and low-pass muffling, doorway/window diffraction routing, zombie footstep impulses, and velocity-scaled collision impacts.
+            Zero-code <code>.snmod</code> binary packs (CRC32, 1 MiB cap, strict parameter/curve/image bounds, 20,000 corrupt-file fuzz test with 0 panics) plus capability-gated Rust mods isolated to 0.1 ms/tick.
           </p>
         </div>
 
         <div class="sub-card">
           <div class="sub-card-head">
-            <h3>Combat &amp; NetCore</h3>
-            <span class="rate-pill">240 Hz Rig</span>
+            <h3>Hydro, Aero &amp; Weather</h3>
+            <span class="rate-pill">Threaded</span>
           </div>
           <p>
-            6-DOF spring weapon rig with melee hitstop, material penetration &amp; ricochet ballistics, and consolidated encrypted delta networking.
+            Off-thread water strip meshing (<code>sn-water</code>), storm clouds (1.25 ms/frame), tornado-curved rain &amp; airborne debris (1.84 ms/frame), bar-grabbing with stamina, and 3 auto-detected quality profiles (<code>F6</code>).
           </p>
         </div>
       </div>
@@ -614,29 +616,44 @@
       <ul class="log-list">
         <li class="log-item latest">
           <div class="log-meta">
-            <span class="log-build">Alpha Build · Environment, Physics &amp; Combat Pass</span>
-            <span class="log-date">Nov 30, 2026</span>
+            <span class="log-build">Alpha Build · Pure Rust GDExtension, Netplay, Anti-Cheat, GPU Debris &amp; Mod API</span>
+            <span class="log-date">Dec 7, 2026</span>
             <span class="log-badge">Latest</span>
           </div>
           <ul class="milestone-list">
-            <li><span class="check-done">[✓]</span><span><strong>Unified Box3D Physics:</strong> Removed legacy Jolt dependency; scaled Box3D solver up to 8 worker threads with continuous collision (<code>isBullet</code>), <code>b3World_Explode</code> grenade blasts, and 4³ triangle terrain meshes (cutting max slide jitter from 5.2 m/s to 0.012 m/s).</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Pure Rust Godot 4.7.2 Runtime &amp; Frame Pacing:</strong> Moved active runtime to <code>sn_core</code> + <code>sn_gd.dll</code> (507–629 FPS at 1600&times;900 on RX 9070 XT, 1.63–2.00 ms avg frame). Offloaded water generation (<code>sn-water</code>, eliminating 12.6 ms spikes) and demolition remeshing (24 ms &rarr; 4.8 ms) to worker threads, optimized CPU tick from 0.77 ms to 0.53 ms flying (0.31 ms idle), and shipped camera physics interpolation (0 zero-step frames over 850 frames) plus live <code>F7</code> profiler &amp; <code>perf.log</code>.</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>GPU Compute Debris, HVIC GI &amp; VAT Hordes:</strong> Shipped <code>SnDebris</code> compute particles (131K default at 0.022 ms GPU; 262K high profile at 0.045 ms; 524K stress at 0.127 ms) with 96&times;96 ground relief maps and 128 Box3D damage sentinels, 3-level HVIC indirect lighting (0.36 ms CPU, 4.0 energy cap), and <code>SnCrowd</code> GPU-animated distant zombie hordes.</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Authoritative Multiplayer &amp; In-Game LAN Host (S1–S7a):</strong> Built Noise <code>XXpsk3</code> UDP transport, <code>sn_tools serve</code> headless server, and in-game <code>Play::host</code> LAN hosting with 20 Hz snapshots, client prediction &amp; reconciliation (0.000 m correction over real LAN), per-player terrain streaming (<code>S5b</code>), and token persistence across restarts (0.322 ms/tick &amp; 5.4 KB/s per client with 8 bots).</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Multi-Layer Anti-Cheat (Steps 1–8):</strong> Implemented server-side PVS occlusion <code>Relevance</code> with RTT-scaled shoulder peek-lead (0 delayed corner steps at 100 ms ping) and fail-open checks, wall-filtered spatial audio, <code>InputGuard</code> incident evidence ring, token whitelist, configurable <code>kick_score</code>, and poor-link veto (RTT &gt; 150 ms / jitter &gt; 25 ms / loss &gt; 2%). Verified against 40,800 random UDP flood datagrams with 0 panics.</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>"Lego" Modding System (<code>sn_mod_api 0.1</code>):</strong> Shipped code-free <code>.snmod</code> binary data packs (<code>sn_tools modpack</code>, CRC32, strict range checks, 0 panics across 20,000 corrupted-file fuzz tests) and panic/budget-isolated Rust mods validated via <code>sn_mod_baterie</code> (lightning charge &amp; battery HUD).</span></li>
+            <li><span class="check-done">[✓]</span><span><strong>Standalone R&amp;D Benchmarks (<code>Test-Containers</code>):</strong> Built isolated Rust/Godot/<code>wgpu</code> testbeds validating 30K-prop triplanar destruction (300 FPS), 2M VRAM GPU particles (283–300 FPS), Godot-free HVIC + Dynamic Gaussian Splatting (5.90 &mu;s compute in pure <code>wgpu</code>), and swept multi-mode collision (<code>sn_collision</code>).</span></li>
+            <li><span class="check-next">[→]</span><span><strong>In Progress:</strong> In-menu IP Connect client (<code>S7b</code>, Protocol 4), voxel delta snapshots (<code>S4b</code>), master server browser &amp; NAT relay (<code>S9</code>), multi-engagement aim telemetry (<code>D2</code>), and startup frame-spike cleanup.</span></li>
+          </ul>
+        </li>
+
+        <li class="log-item">
+          <div class="log-meta">
+            <span class="log-build">Alpha Build · Environment, Physics &amp; Combat Pass</span>
+            <span class="log-date">Nov 30, 2026</span>
+          </div>
+          <ul class="milestone-list">
+            <li><span class="check-done">[✓]</span><span><strong>Unified Box3D Physics:</strong> Removed legacy Jolt dependency; scaled Box3D solver up to 8 worker threads with continuous collision (<code>isBullet</code>), <code>b3World_Explode</code> grenade blasts, and 4&sup3; triangle terrain meshes (cutting max slide jitter from 5.2 m/s to 0.012 m/s).</span></li>
             <li><span class="check-done">[✓]</span><span><strong>Water &amp; Flora Layers:</strong> Shipped lake buoyancy/swimming, seeded river flow currents, and wind/footstep-reactive grass &amp; bush instancing (+0.11 ms/frame at 720p on RX 9070 XT).</span></li>
             <li><span class="check-done">[✓]</span><span><strong>Structural Collapse &amp; Parametric Blocks:</strong> Added wood/stone half-slabs and 4-way ramps, real-time F3 load overlays, and multi-block Box3D wall collapse chunks.</span></li>
             <li><span class="check-done">[✓]</span><span><strong>Ballistics &amp; 240 Hz Weapon Rig:</strong> Implemented muzzle velocity, drag, material penetration/ricochet, 6-axis spring inertia, wall-pullback, and mass-scaled melee hitstop (28–90 ms).</span></li>
-            <li><span class="check-next">[→]</span><span><strong>In Progress:</strong> 2.5D shallow-water ripples &amp; underwater fog/drowning, storm events, single-bounce 3D radiance texture, HRTF vertical audio cues, and dedicated UDP server loop.</span></li>
           </ul>
         </li>
       </ul>
 
       <div class="roadmap-bar">
         <span>Active Roadmap Sequence:</span>
-        <span class="roadmap-step">1. Rivers &amp; Flow</span>
-        <span>→</span>
-        <span class="roadmap-step">2. Wind &amp; Interactive Flora</span>
-        <span>→</span>
-        <span class="roadmap-step">3. Structural Load &amp; Collapse</span>
-        <span>→</span>
-        <span class="roadmap-step">4. Dynamic Storm Events</span>
+        <span class="roadmap-step">1. Connect-by-IP Client (S7b)</span>
+        <span>&rarr;</span>
+        <span class="roadmap-step">2. Voxel Delta Snapshots (S4b)</span>
+        <span>&rarr;</span>
+        <span class="roadmap-step">3. Master Browser &amp; NAT Relay (S9)</span>
+        <span>&rarr;</span>
+        <span class="roadmap-step">4. Startup Polish &amp; Aim Telemetry (D2)</span>
       </div>
     </section>
 
